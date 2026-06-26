@@ -1,16 +1,30 @@
 # CLAUDE.md
 
-This project uses a shared agent operating guide. **Read [AGENTS.md](AGENTS.md) first** —
-it is the single source of truth for how to work in this repo (tool selection, workflow,
-permissions, safety rules).
+> File này được Claude Code tự nạp mỗi session. Nó **tự đủ** cho task thường gặp —
+> không cần đọc thêm file nào. Chỉ tra `.agent/` khi thật sự cần (xem cuối file).
 
-Quick reminders (full detail in AGENTS.md):
+## Chọn tool (rẻ nhất trước)
 
-- Pick the smallest suitable tool from `.agent/tools.yml`.
-- After code changes: run `.agent/scripts/agent-check.ps1`.
-- Before finishing: run `.agent/scripts/review-diff.ps1`.
-- Ask before commit / push / delete / global install / migration / CI / security changes.
-- Never run `git reset --hard`, `git clean -f`, or `git push --force`.
+- 1–5 file, đã biết vị trí → **đọc trực tiếp**.
+- Chưa biết code ở đâu → **grep/search** rồi đọc.
+- Cần phân tích cả module / đưa context sang web AI → `.agent/scripts/pack-context.ps1`.
+- **Đừng** pack cả repo cho task chỉ đụng vài file (tốn token vô ích).
 
-> Enforcement note: the YAML files are guidance. Hard enforcement lives in
-> `.claude/settings.json` (permissions + hooks). See `.agent/` and `docs/safety-rules.md`.
+## Sau khi sửa code
+
+- Vòng lặp nhanh: `.agent/scripts/agent-check.ps1 -Fast` (compile/lint).
+- Trước khi báo xong: `.agent/scripts/agent-check.ps1` (full test).
+- Trước khi kết thúc: `.agent/scripts/review-diff.ps1`.
+
+## Lằn ranh đỏ
+
+- **Hỏi trước**: commit, push, xóa file, cài package global, đổi migration/CI/security,
+  hoặc sửa file ngoài phạm vi task.
+- **Không bao giờ**: `git reset --hard`, `git clean -f`, `git push --force`, `rm -rf`.
+  (Các lệnh này đã bị hook `.agent/scripts/guard-bash` chặn cứng.)
+- Giữ public API; thay đổi nhỏ, dễ review.
+
+---
+
+Chi tiết khi cần (không cần đọc cho task thường): quyền đầy đủ ở `.agent/policy.yml`,
+rule theo stack ở `.agent/preset.yml`, bản đầy đủ ở `AGENTS.md`.

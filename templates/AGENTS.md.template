@@ -1,36 +1,28 @@
 # AGENTS.md
 
-> Nguồn sự thật về cách agent làm việc trên repo này. (CLAUDE.md trỏ về file này.)
+> Bản đầy đủ về cách làm việc trên repo này (cho agent không tự nạp CLAUDE.md, vd Codex).
+> Claude Code dùng CLAUDE.md (đã tóm tắt sẵn). Nội dung hai file thống nhất nhau.
 
-## Operating mode
+## Chọn tool (rẻ nhất trước)
 
-The user describes the task naturally. Choose the **smallest suitable tool** from
-`.agent/tools.yml`.
+- 1–5 file, đã biết vị trí → đọc trực tiếp.
+- Chưa biết code ở đâu → grep/search rồi đọc.
+- Cần phân tích cả module / đưa context sang web AI → `.agent/scripts/pack-context.ps1`.
+- Đừng pack cả repo cho task chỉ đụng vài file (tốn token).
+- Tham khảo chi tiết: `.agent/tools.yml` (chỉ đọc khi cần cân nhắc).
 
-Prefer direct file inspection for small tasks. Do **not** pack the whole repository
-unless the task genuinely needs module/architecture-level context.
+## Sau khi sửa code
 
-## Mandatory workflow
+1. Vòng lặp nhanh: `.agent/scripts/agent-check.ps1 -Fast`.
+2. Trước khi báo xong: `.agent/scripts/agent-check.ps1` (full).
+3. Trước khi kết thúc: `.agent/scripts/review-diff.ps1` và tóm tắt thay đổi.
 
-1. Before selecting a tool, read `.agent/tools.yml`.
-2. Read the relevant rules in this file and in `.agent/preset.yml`.
-3. Make the smallest reviewable change.
-4. After code changes, run `.agent/scripts/agent-check.ps1`.
-5. Before finishing, run `.agent/scripts/review-diff.ps1` and summarize.
+## Lằn ranh đỏ
 
-## Permissions (see `.agent/policy.yml` for the full list)
-
-Ask the user **before**: commit, push, deleting files, installing global packages,
-changing DB schema/migrations, changing CI config, changing security config, or
-editing files outside the task scope.
-
-Never run destructive git commands (`reset --hard`, `clean -f`, `push --force`).
-
-## Safety
-
-- Preserve public APIs unless explicitly requested to change them.
-- Do not modify unrelated files.
-- Prefer small, reviewable changes over large rewrites.
+- Hỏi trước: commit, push, xóa file, cài package global, đổi migration/CI/security,
+  sửa file ngoài phạm vi task. (Quyền đầy đủ: `.agent/policy.yml`.)
+- Không bao giờ: `git reset --hard`, `git clean -f`, `git push --force`, `rm -rf`.
+- Giữ public API; thay đổi nhỏ, dễ review; không đụng file không liên quan.
 
 <!-- PRESET-RULES:START -->
 <!-- Bootstrap chèn rule riêng của preset vào đây. Đừng xóa cặp marker này. -->
