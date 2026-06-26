@@ -1,0 +1,47 @@
+# tools.yml — registry để agent tự chọn tool nhỏ nhất phù hợp.
+# Quy tắc chung: ưu tiên tool rẻ nhất (direct_read) trước; chỉ leo thang khi cần.
+
+tools:
+  direct_read:
+    purpose: "Đọc trực tiếp các file liên quan trực tiếp đến task."
+    cost: low
+    use_when:
+      - "Bug fix nhỏ"
+      - "Refactor liên quan 1-5 file"
+      - "Đã biết rõ file cần đụng tới"
+    avoid_when:
+      - "Cần phân tích kiến trúc cả module"
+      - "Chưa biết code nằm ở đâu"
+
+  search_code:
+    purpose: "Grep/glob để định vị code khi chưa biết nằm đâu."
+    cost: low
+    use_when:
+      - "Tìm nơi định nghĩa hàm/class/route"
+      - "Lần theo usage trước khi sửa"
+
+  pack_context:
+    purpose: "Sinh context nén (repomix) cho phân tích cấp module."
+    command: ".agent/scripts/pack-context.ps1"
+    cost: medium
+    use_when:
+      - "Cần phân tích cả một module"
+      - "Cần đưa context sang web AI"
+    avoid_when:
+      - "Task chỉ đụng vài file (dùng direct_read)"
+
+  agent_check:
+    purpose: "Chạy test/build/check sau khi sửa code."
+    command: ".agent/scripts/agent-check.ps1"
+    cost: medium
+    use_when:
+      - "Sau khi sửa code"
+      - "Trước khi báo hoàn thành"
+
+  review_diff:
+    purpose: "Xem file thay đổi + diff summary."
+    command: ".agent/scripts/review-diff.ps1"
+    cost: low
+    use_when:
+      - "Trước khi kết thúc"
+      - "Trước khi (xin phép) commit"

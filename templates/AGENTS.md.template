@@ -1,0 +1,37 @@
+# AGENTS.md
+
+> Nguồn sự thật về cách agent làm việc trên repo này. (CLAUDE.md trỏ về file này.)
+
+## Operating mode
+
+The user describes the task naturally. Choose the **smallest suitable tool** from
+`.agent/tools.yml`.
+
+Prefer direct file inspection for small tasks. Do **not** pack the whole repository
+unless the task genuinely needs module/architecture-level context.
+
+## Mandatory workflow
+
+1. Before selecting a tool, read `.agent/tools.yml`.
+2. Read the relevant rules in this file and in `.agent/preset.yml`.
+3. Make the smallest reviewable change.
+4. After code changes, run `.agent/scripts/agent-check.ps1`.
+5. Before finishing, run `.agent/scripts/review-diff.ps1` and summarize.
+
+## Permissions (see `.agent/policy.yml` for the full list)
+
+Ask the user **before**: commit, push, deleting files, installing global packages,
+changing DB schema/migrations, changing CI config, changing security config, or
+editing files outside the task scope.
+
+Never run destructive git commands (`reset --hard`, `clean -f`, `push --force`).
+
+## Safety
+
+- Preserve public APIs unless explicitly requested to change them.
+- Do not modify unrelated files.
+- Prefer small, reviewable changes over large rewrites.
+
+<!-- PRESET-RULES:START -->
+<!-- Bootstrap chèn rule riêng của preset vào đây. Đừng xóa cặp marker này. -->
+<!-- PRESET-RULES:END -->

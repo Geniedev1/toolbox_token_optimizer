@@ -1,0 +1,16 @@
+# CLAUDE.md
+
+This project uses a shared agent operating guide. **Read [AGENTS.md](AGENTS.md) first** —
+it is the single source of truth for how to work in this repo (tool selection, workflow,
+permissions, safety rules).
+
+Quick reminders (full detail in AGENTS.md):
+
+- Pick the smallest suitable tool from `.agent/tools.yml`.
+- After code changes: run `.agent/scripts/agent-check.ps1`.
+- Before finishing: run `.agent/scripts/review-diff.ps1`.
+- Ask before commit / push / delete / global install / migration / CI / security changes.
+- Never run `git reset --hard`, `git clean -f`, or `git push --force`.
+
+> Enforcement note: the YAML files are guidance. Hard enforcement lives in
+> `.claude/settings.json` (permissions + hooks). See `.agent/` and `docs/safety-rules.md`.

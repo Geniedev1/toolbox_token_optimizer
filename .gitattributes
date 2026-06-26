@@ -1,0 +1,8 @@
+# Shell scripts PHẢI là LF, nếu không bash trên Linux/macOS sẽ báo "bad interpreter".
+*.sh    text eol=lf
+
+# PowerShell scripts giữ CRLF (Windows-friendly).
+*.ps1   text eol=crlf
+
+# Mặc định: để git tự chuẩn hóa text.
+*       text=auto

@@ -1,0 +1,22 @@
+preset: java-spring
+
+detect:
+  files:
+    - pom.xml
+    - build.gradle
+  directories:
+    - src/main/java
+
+checks:
+  # fast = vòng lặp nhanh khi sửa code; default = đầy đủ trước khi báo xong.
+  fast:
+    - mvn -q -DskipTests compile
+  default:
+    - mvn test
+
+rules:
+  - "Keep controllers thin; business logic belongs in services."
+  - "DB access belongs in the repository/mapper layer."
+  - "Do not change public API (controllers/DTOs) unless explicitly requested."
+  - "Do not modify Flyway/Liquibase migrations unless explicitly requested."
+  - "Prefer constructor injection over field injection."

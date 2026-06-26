@@ -1,0 +1,19 @@
+preset: node
+
+detect:
+  files:
+    - package.json
+  directories:
+    - src
+
+checks:
+  fast:
+    - npm run lint --if-present
+  default:
+    - npm test
+
+rules:
+  - "Respect the existing module system (ESM vs CommonJS)."
+  - "Do not change the public package API/exports unless explicitly requested."
+  - "Do not edit lockfiles by hand; let the package manager do it."
+  - "Keep changes scoped; avoid touching unrelated files."

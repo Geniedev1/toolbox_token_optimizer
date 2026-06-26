@@ -1,0 +1,11 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+
+# Output context packs (nếu ai đó test ngay trong repo)
+.agent/context/
+*.bak
